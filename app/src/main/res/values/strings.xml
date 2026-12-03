@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WebView Bitrate Boost</string>
+    <string name="module_description">libxposed API 102 + WebKit 1.18.0: deep video bitrate optimization (HLS/DASH low-bitrate stripping, HW MediaCodec priority, ExoPlayer boost), WebView speedups, BiliPureCDN coexistence, and Edge Android flicker fix.</string>
+</resources>

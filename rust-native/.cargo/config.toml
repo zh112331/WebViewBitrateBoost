@@ -1,0 +1,17 @@
+# Cross-compile libvbb_native.so for arm64 Android (aarch64-linux-android, API 28 = minSdk).
+#
+# The NDK linker cannot be hardcoded here without baking in one machine's absolute
+# path, and Windows Cargo does not accept the `.cmd` wrapper that Linux accepts for
+# the same name. Provide it through the environment instead:
+#
+#   export ANDROID_NDK_HOME=/path/to/ndk/27.2.12479018
+#   export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=\
+#     $ANDROID_NDK_HOME/toolchains/llvm/prebuilt/<host>/bin/aarch64-linux-android28-clang
+#   # Windows: append .cmd to the binary name
+#   export CARGO_TARGET_AARCH64_LINUX_ANDROID_AR=\
+#     $ANDROID_NDK_HOME/toolchains/llvm/prebuilt/<host>/bin/llvm-ar
+#   cargo build --release --target aarch64-linux-android
+#
+# See scripts/build-native.sh (Unix) and scripts/build-native.ps1 (Windows).
+[net]
+# Zero external crates; crates.io is not needed.

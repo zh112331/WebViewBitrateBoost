@@ -1,0 +1,15 @@
+[package]
+name = "vbb_native"
+version = "4.2.0"
+edition = "2021"
+description = "LSPosed API 102 native hook library (Rust, zero crates) for TCP/UDP/QUIC socket buffer optimization."
+
+[lib]
+name = "vbb_native"
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+panic = "abort"
+strip = "symbols"

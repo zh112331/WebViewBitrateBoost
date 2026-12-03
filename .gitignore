@@ -1,0 +1,33 @@
+# Gradle
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Rust
+rust-native/target/
+**/target/
+
+# IDE
+.idea/
+*.iml
+*.hprof
+
+# Tooling / agent scratch
+.mimosa/
+.v2c/
+.harness2/
+out/
+
+# Signing (never commit)
+*.jks
+*.keystore
+keystore.properties
+
+# OS
+.DS_Store
+Thumbs.db
