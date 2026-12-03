@@ -42,8 +42,35 @@ jobs:
         with:
           gradle-version: 8.11.1
 
+      # The release keystore is stored as a base64 secret so every build - local or CI -
+      # signs with the same certificate and can upgrade existing installs.
+      - name: Decode release keystore
+        id: keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.BILIPURE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::BILIPURE_KEYSTORE_BASE64 is not set; the APK will fall back to the debug key."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
+          echo "available=true" >> "$GITHUB_OUTPUT"
+          echo "path=$RUNNER_TEMP/release.p12" >> "$GITHUB_OUTPUT"
+
       - name: Gate 3 - Build Release APK
+        env:
+          BILIPURE_KEYSTORE_PATH: ${{ steps.keystore.outputs.path }}
+          BILIPURE_KEYSTORE_PASSWORD: ${{ secrets.BILIPURE_KEYSTORE_PASSWORD }}
+          BILIPURE_KEY_ALIAS: ${{ secrets.BILIPURE_KEY_ALIAS }}
+          BILIPURE_KEY_PASSWORD: ${{ secrets.BILIPURE_KEY_PASSWORD }}
         run: gradle assembleRelease
+
+      - name: Verify APK signature
+        run: |
+          APK=$(ls app/build/outputs/apk/release/*.apk | grep -v -- -unsigned | head -n 1)
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
 
       # Gate 4: APK artifact audit
       - name: Gate 4 - Audit Release APK contents
